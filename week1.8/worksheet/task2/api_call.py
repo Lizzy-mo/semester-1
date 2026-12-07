@@ -3,7 +3,7 @@ import httpx
 
 base_url = "https://dummyjson.com/"
 
-content = "posts/1"
+content = "recipe"
 
 url = base_url + content  # API request
 
@@ -13,4 +13,7 @@ print(response.status_code)   # HTTP response
 
 content = response.json()   # JSON data
 
+difficulties = [recipe['ingredients'] for recipe in content ['recipes']]
+
 print(content)
+#print(content)
